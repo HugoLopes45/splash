@@ -1357,7 +1357,10 @@ captures these:
   once it is published, so a command that fails leaves the lane something to
   resume from. The last ones below the replay point and below the head stay
   cached, for prompts that differ just before those.
-- Junctions, where a later request parts from a cached chain.
+- Junctions, where a later request parts from a cached chain. A junction that
+  is the first state after a restore keeps the restored checkpoint cached,
+  for a prompt that misses the junction by one KV page (32 tokens); a reclaim
+  takes that checkpoint before the junction.
 - The reply's states, one at each whole page while it decodes, each replacing
   the last.
 
